@@ -87,7 +87,7 @@ test.describe('Blog Filtering System', () => {
     
     // Check that active filters show both
     const activeFilters = page.locator('[data-testid="active-filter"]');
-    await expect(activeFilters).toHaveCount.greaterThanOrEqual(1);
+    expect(await activeFilters.count()).toBeGreaterThanOrEqual(1);
   });
 
   test('sorts posts by date and title', async ({ page }) => {
