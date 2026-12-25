@@ -1,16 +1,30 @@
 # See https://fly.io/docs/app-guides/continuous-deployment-with-github-actions/
 
 name: Fly Deploy
+
 on:
   push:
     branches:
-      - main
       - master
+    paths-ignore:
+      - "README.md"
+      - "CLAUDE.md"
+      - "Building_a_Modern_RPG_Management_System.md"
+      - ".claude/**"
+      - "issues/**"
+      - "specs/**"
+      - "e2e/**"
+      - "test-results/**"
+
+concurrency:
+  group: deploy-group
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy app
     runs-on: ubuntu-latest
-    concurrency: deploy-group
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master

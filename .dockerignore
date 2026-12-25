@@ -36,6 +36,21 @@ yarn-error.log*
 # vercel
 .vercel
 
+# git & repo metadata (prevents uploading .git and busting build cache on non-app edits)
+.git
+.github
+.claude
+.worktrees
+issues
+specs
+e2e
+test-results
+README.md
+CLAUDE.md
+Building_a_Modern_RPG_Management_System.md
+linkedin-demo.mjs
+playwright-mcp-example.js
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
